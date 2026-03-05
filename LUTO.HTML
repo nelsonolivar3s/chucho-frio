@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUTO</title>
+</head>
+<body>
+    <center><H1>EN MEMORIA DE CHUCHO FRIO</H1></center>
+
+<center> <video src="video.mp4" autoplay loop > </center>
+
+<audio id="musicaFondo" src="kobi brayan.mp3" autoplay loop></audio>
+
+<script>
+  // Intentar reproducir apenas cargue la página
+  window.addEventListener('load', () => {
+    const audio = document.getElementById('musicaFondo');
+    
+    // Esto intenta forzar la reproducción
+    audio.play().catch(error => {
+      console.log("El navegador bloqueó el autoplay. Esperando un clic.");
+      
+      // Si el navegador lo bloquea, sonará al primer clic que den en cualquier parte
+      document.addEventListener('click', () => {
+        audio.play();
+      }, { once: true });
+    });
+  });
+</script>
+</body>
+</html>
